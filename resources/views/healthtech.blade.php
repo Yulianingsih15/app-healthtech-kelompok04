@@ -179,6 +179,12 @@
         <a href="/dokter">Data Dokter</a>
         <a href="/konsultasi">Konsultasi</a>
         <a href="/resep-obat">Resep Obat</a>
+
+        @auth
+            <a href="{{ route('dashboard') }}">Dashboard</a>
+        @else
+            <a href="{{ route('login') }}">Login</a>
+        @endauth
     </nav>
 
     <main>

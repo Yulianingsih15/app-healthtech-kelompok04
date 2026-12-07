@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,11 +12,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Akun Admin (akses penuh)
+        User::updateOrCreate(
+            ['email' => 'admin@healthtech.test'],
+            [
+                'name'     => 'Administrator',
+                'password' => 'admin123',
+                'role'     => User::ROLE_ADMIN,
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Akun User (akses terbatas)
+        User::updateOrCreate(
+            ['email' => 'user@healthtech.test'],
+            [
+                'name'     => 'Petugas',
+                'password' => 'user123',
+                'role'     => User::ROLE_USER,
+            ]
+        );
     }
 }

@@ -23,9 +23,11 @@
             <i class="bi bi-file-earmark-pdf"></i> Cetak PDF
         </a>
 
-        <a href="{{ route('dokter.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle"></i> Tambah Dokter
-        </a>
+        @if(auth()->user()->isAdmin())
+            <a href="{{ route('dokter.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Tambah Dokter
+            </a>
+        @endif
     </div>
 </div>
 
@@ -92,7 +94,9 @@
                         <th>No Telepon</th>
                         <th>Hari Praktik</th>
                         <th>Jam Praktik</th>
-                        <th class="text-center">Aksi</th>
+                        @if(auth()->user()->isAdmin())
+                            <th class="text-center">Aksi</th>
+                        @endif
                     </tr>
                 </thead>
 
@@ -131,6 +135,7 @@
                                 {{ $dokter->jam_praktek ?? '-' }}
                             </td>
 
+                            @if(auth()->user()->isAdmin())
                             <!-- Tombol Aksi -->
                             <td>
                                 <div class="d-flex justify-content-center gap-2">
@@ -162,20 +167,23 @@
 
                                 </div>
                             </td>
+                            @endif
                         </tr>
 
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5">
+                            <td colspan="{{ auth()->user()->isAdmin() ? 7 : 6 }}" class="text-center py-5">
                                 <i class="bi bi-person-x text-secondary fs-1"></i>
 
                                 <p class="text-muted mt-2 mb-1">
                                     Belum ada data dokter.
                                 </p>
 
-                                <small class="text-muted">
-                                    Silakan klik tombol Tambah Dokter.
-                                </small>
+                                @if(auth()->user()->isAdmin())
+                                    <small class="text-muted">
+                                        Silakan klik tombol Tambah Dokter.
+                                    </small>
+                                @endif
                             </td>
                         </tr>
                     @endforelse

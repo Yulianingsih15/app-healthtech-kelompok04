@@ -341,9 +341,21 @@
 
             <h5>@yield('page-title', 'Sistem Informasi Kesehatan')</h5>
 
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-person-circle fs-4 text-primary"></i>
-                <span class="fw-semibold">Administrator</span>
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-circle fs-4 text-primary"></i>
+                    <div class="lh-sm">
+                        <span class="fw-semibold d-block">{{ auth()->user()->name }}</span>
+                        <small class="text-muted text-uppercase">{{ auth()->user()->role }}</small>
+                    </div>
+                </div>
+
+                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
             </div>
 
         </div>
