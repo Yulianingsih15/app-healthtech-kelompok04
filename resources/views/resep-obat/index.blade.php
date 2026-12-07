@@ -13,12 +13,23 @@
             </p>
         </div>
 
-        <a href="{{ route('resep-obat.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle me-1"></i>
-            Tambah Resep Obat
-        </a>
+        <!-- Tombol Cetak PDF dan Tambah Resep Obat -->
+        <div class="d-flex gap-2">
+
+            <a href="{{ route('resep-obat.cetakPdf') }}" class="btn btn-danger">
+                <i class="bi bi-file-earmark-pdf me-1"></i>
+                Cetak PDF
+            </a>
+
+            <a href="{{ route('resep-obat.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>
+                Tambah Resep Obat
+            </a>
+
+        </div>
     </div>
 
+    <!-- Pesan Berhasil -->
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">
             {{ session('success') }}
@@ -26,6 +37,7 @@
         </div>
     @endif
 
+    <!-- Tabel Data Resep Obat -->
     <div class="card border-0 shadow-sm">
         <div class="card-body">
 
@@ -70,6 +82,7 @@
                                           method="POST"
                                           class="d-inline"
                                           onsubmit="return confirm('Yakin ingin menghapus resep ini?')">
+
                                         @csrf
                                         @method('DELETE')
 

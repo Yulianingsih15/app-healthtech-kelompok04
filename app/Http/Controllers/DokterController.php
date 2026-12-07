@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Dokter;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class DokterController extends Controller
 {
@@ -85,9 +86,21 @@ class DokterController extends Controller
     public function destroy($id)
     {
         $dokter = Dokter::findOrFail($id);
+
         $dokter->delete();
 
         return redirect()->route('dokter.index')
             ->with('success', 'Data dokter berhasil dihapus.');
+    }
+
+    // Mencetak laporan data dokter dalam bentuk PDF
+    public function cetakPdf()
+    {
+        $dokters = Dokter::all();
+
+        $pdf = Pdf::loadView('dokter.pdf', compact('dokters'))
+            ->setPaper('A4', 'landscape');
+
+        return $pdf->download('laporan-data-dokter.pdf');
     }
 }

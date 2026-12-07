@@ -11,11 +11,21 @@
             <p class="text-muted mb-0">Kelola data konsultasi pasien dan dokter.</p>
         </div>
 
-        <a href="{{ route('konsultasi.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle me-1"></i> Tambah Konsultasi
-        </a>
+        <!-- Tombol Cetak PDF dan Tambah Konsultasi -->
+        <div class="d-flex gap-2">
+
+            <a href="{{ route('konsultasi.cetakPdf') }}" class="btn btn-danger">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Cetak PDF
+            </a>
+
+            <a href="{{ route('konsultasi.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i> Tambah Konsultasi
+            </a>
+
+        </div>
     </div>
 
+    <!-- Pesan Berhasil -->
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show">
             {{ session('success') }}
@@ -23,11 +33,13 @@
         </div>
     @endif
 
+    <!-- Tabel Data Konsultasi -->
     <div class="card border-0 shadow-sm">
         <div class="card-body">
 
             <div class="table-responsive">
                 <table class="table table-hover table-bordered align-middle">
+
                     <thead class="table-dark">
                         <tr>
                             <th width="5%">No</th>

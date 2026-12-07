@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\ResepObat;
 use App\Models\Konsultasi;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ResepObatController extends Controller
 {
@@ -80,5 +81,18 @@ class ResepObatController extends Controller
 
         return redirect()->route('resep-obat.index')
             ->with('success', 'Data resep obat berhasil dihapus.');
+    }
+
+    // Mencetak laporan resep obat dalam bentuk PDF
+    public function cetakPdf()
+    {
+        $reseps = ResepObat::with(['konsultasi.pasien', 'konsultasi.dokter'])
+            ->latest()
+            ->get();
+
+        $pdf = Pdf::loadView('resep-obat.pdf', compact('reseps'))
+            ->setPaper('A4', 'landscape');
+
+        return $pdf->download('laporan-data-resep-obat.pdf');
     }
 }

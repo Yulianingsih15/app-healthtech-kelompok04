@@ -17,9 +17,16 @@
         </p>
     </div>
 
-    <a href="{{ route('dokter.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-circle"></i> Tambah Dokter
-    </a>
+    <!-- Tombol Cetak PDF dan Tambah Dokter -->
+    <div class="d-flex gap-2">
+        <a href="{{ route('dokter.cetakPdf') }}" class="btn btn-danger">
+            <i class="bi bi-file-earmark-pdf"></i> Cetak PDF
+        </a>
+
+        <a href="{{ route('dokter.create') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Tambah Dokter
+        </a>
+    </div>
 </div>
 
 <!-- Pesan Berhasil -->

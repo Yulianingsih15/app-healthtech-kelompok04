@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Konsultasi;
 use App\Models\Pasien;
 use App\Models\Dokter;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class KonsultasiController extends Controller
 {
@@ -85,5 +86,18 @@ class KonsultasiController extends Controller
 
         return redirect()->route('konsultasi.index')
             ->with('success', 'Data konsultasi berhasil dihapus.');
+    }
+
+    // Mencetak laporan data konsultasi dalam bentuk PDF
+    public function cetakPdf()
+    {
+        $konsultasis = Konsultasi::with(['pasien', 'dokter'])
+            ->latest()
+            ->get();
+
+        $pdf = Pdf::loadView('konsultasi.pdf', compact('konsultasis'))
+            ->setPaper('A4', 'landscape');
+
+        return $pdf->download('laporan-data-konsultasi.pdf');
     }
 }
