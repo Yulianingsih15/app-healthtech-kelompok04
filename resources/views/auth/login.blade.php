@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -71,6 +72,7 @@
         }
     </style>
 </head>
+
 <body>
 
 <div class="login-card">
@@ -93,7 +95,8 @@
 
     @if(session('success'))
         <div class="alert alert-success py-2">
-            <i class="bi bi-check-circle-fill me-1"></i> {{ session('success') }}
+            <i class="bi bi-check-circle-fill me-1"></i>
+            {{ session('success') }}
         </div>
     @endif
 
@@ -104,13 +107,15 @@
         </div>
     @endif
 
-    <form action="{{ route('login.process') }}" method="POST">
+    <form action="{{ route('login.proses') }}" method="POST">
         @csrf
 
         <div class="mb-3">
             <label for="email" class="form-label fw-semibold">Email</label>
             <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                </span>
                 <input type="email" name="email" id="email"
                        class="form-control @error('email') is-invalid @enderror"
                        value="{{ old('email') }}"
@@ -121,15 +126,21 @@
         <div class="mb-3">
             <label for="password" class="form-label fw-semibold">Password</label>
             <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <span class="input-group-text">
+                    <i class="bi bi-lock"></i>
+                </span>
                 <input type="password" name="password" id="password"
-                       class="form-control" placeholder="Masukkan password" required>
+                       class="form-control"
+                       placeholder="Masukkan password" required>
             </div>
         </div>
 
         <div class="form-check mb-4">
-            <input class="form-check-input" type="checkbox" name="remember" id="remember">
-            <label class="form-check-label" for="remember">Ingat saya</label>
+            <input class="form-check-input" type="checkbox"
+                   name="remember" id="remember">
+            <label class="form-check-label" for="remember">
+                Ingat saya
+            </label>
         </div>
 
         <button type="submit" class="btn btn-login w-100">
@@ -142,6 +153,10 @@
             <i class="bi bi-arrow-left"></i> Kembali ke Beranda
         </a>
     </div>
+
+    <p class="text-center text-muted mt-4 mb-0 small">
+        &copy; 2026 RS Harapan Medika
+    </p>
 
 </div>
 
