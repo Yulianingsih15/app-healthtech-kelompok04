@@ -2,6 +2,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\DokterController;
@@ -13,77 +14,102 @@ use App\Models\Pasien;
 use App\Models\Konsultasi;
 use App\Models\ResepObat;
 
-// ===============================
-// HALAMAN PUBLIK
-// ===============================
-Route::get('/', function () {
-    return view('healthtech');
-});
+/*
+|--------------------------------------------------------------------------
+| HALAMAN UTAMA
+|--------------------------------------------------------------------------
+*/
 
-// ===============================
-// LOGIN
-// ===============================
+// Semua pengguna diarahkan ke login terlebih dahulu
+Route::get('/', function () {
+    return redirect()->route('login');
+})->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| LOGIN
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.proses');
+
 });
 
-// ===============================
-// LOGOUT
-// ===============================
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+/*
+|--------------------------------------------------------------------------
+| HALAMAN WAJIB LOGIN
+|--------------------------------------------------------------------------
+*/
 
-// ===============================
-// HALAMAN WAJIB LOGIN
-// ===============================
 Route::middleware('auth')->group(function () {
 
-    // Dashboard
-    Route::get('/dashboard', function () {
-        return view('dashboard', [
-            'totalDokter' => Dokter::count(),
-            'totalPasien' => Pasien::count(),
-            'totalKonsultasi' => Konsultasi::count(),
-            'totalResep' => ResepObat::count(),
-        ]);
-    })->name('dashboard');
+    // LOGOUT
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
-    // Pasien
-    Route::get('/pasien/cetak-pdf', [PasienController::class, 'cetakPdf'])
-        ->name('pasien.cetakPdf');
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD - ADMIN (YULIA)
+    |--------------------------------------------------------------------------
+    */
 
-    Route::resource('pasien', PasienController::class);
+    Route::middleware('role:admin')->group(function () {
 
-    // Konsultasi
-    Route::get('/konsultasi/cetak-pdf', [KonsultasiController::class, 'cetakPdf'])
-        ->name('konsultasi.cetakPdf');
+        Route::get('/dashboard', function () {
+            return view('dashboard', [
+                'totalDokter' => Dokter::count(),
+                'totalPasien' => Pasien::count(),
+                'totalKonsultasi' => Konsultasi::count(),
+                'totalResep' => ResepObat::count(),
+            ]);
+        })->name('dashboard');
 
-    Route::resource('konsultasi', KonsultasiController::class);
+    });
 
-    // Resep Obat
-    Route::get('/resep-obat/cetak-pdf', [ResepObatController::class, 'cetakPdf'])
-        ->name('resep-obat.cetakPdf');
+    /*
+    |--------------------------------------------------------------------------
+    | DATA PASIEN DAN DOKTER - ADMIN & USER 1 (IKHSAN)
+    |--------------------------------------------------------------------------
+    */
 
-    Route::resource('resep-obat', ResepObatController::class);
+    Route::middleware('role:admin,user1')->group(function () {
 
-    // Dokter: semua user dapat melihat
-    Route::get('/dokter/cetak-pdf', [DokterController::class, 'cetakPdf'])
-        ->name('dokter.cetakPdf');
+        Route::get('/pasien/cetak-pdf', [PasienController::class, 'cetakPdf'])
+            ->name('pasien.cetakPdf');
 
-    Route::get('/dokter', [DokterController::class, 'index'])
-        ->name('dokter.index');
-});
+        Route::resource('pasien', PasienController::class);
 
-// ===============================
-// KHUSUS ADMIN
-// Tambah, edit, hapus data dokter
-// ===============================
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::resource('dokter', DokterController::class)
-        ->except(['index', 'show']);
+        Route::get('/dokter/cetak-pdf', [DokterController::class, 'cetakPdf'])
+            ->name('dokter.cetakPdf');
+
+        Route::resource('dokter', DokterController::class);
+
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | KONSULTASI DAN RESEP OBAT - ADMIN & USER 2 (GINTING)
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware('role:admin,user2')->group(function () {
+
+        Route::get('/konsultasi/cetak-pdf', [KonsultasiController::class, 'cetakPdf'])
+            ->name('konsultasi.cetakPdf');
+
+        Route::resource('konsultasi', KonsultasiController::class);
+
+        Route::get('/resep-obat/cetak-pdf', [ResepObatController::class, 'cetakPdf'])
+            ->name('resep-obat.cetakPdf');
+
+        Route::resource('resep-obat', ResepObatController::class);
+
+    });
+
 });

@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>Login | RS Harapan Medika</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -56,6 +58,10 @@
             padding: 11px 13px;
         }
 
+        .input-group-text {
+            border-radius: 9px;
+        }
+
         .btn-login {
             background: #087cae;
             border-color: #087cae;
@@ -77,8 +83,9 @@
 
 <div class="login-card">
 
-    <svg class="logo-rs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"
-         role="img" aria-label="Logo RS Harapan Medika">
+    <svg class="logo-rs" xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 100 100" role="img"
+         aria-label="Logo RS Harapan Medika">
         <rect x="2" y="2" width="96" height="96" rx="18" fill="#ffffff"/>
         <path d="M20 86 V36 L50 15 L80 36 V86 Z" fill="#087cae"/>
         <path d="M13 38 L50 10 L87 38" fill="none" stroke="#16b89a"
@@ -137,7 +144,7 @@
 
         <div class="form-check mb-4">
             <input class="form-check-input" type="checkbox"
-                   name="remember" id="remember">
+                   name="remember" id="remember" value="1">
             <label class="form-check-label" for="remember">
                 Ingat saya
             </label>

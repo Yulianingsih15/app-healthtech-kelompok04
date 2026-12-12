@@ -31,8 +31,29 @@ class AuthController extends Controller
         )) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('dashboard'))
-                ->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
+            $user = Auth::user();
+
+            // Arahkan pengguna sesuai role
+            if ($user->role === 'admin') {
+                $halaman = route('dashboard');
+            } elseif ($user->role === 'user1') {
+                $halaman = route('pasien.index');
+            } elseif ($user->role === 'user2') {
+                $halaman = route('konsultasi.index');
+            } else {
+                Auth::logout();
+
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect()->route('login')
+                    ->withErrors([
+                        'email' => 'Role pengguna tidak dikenali.',
+                    ]);
+            }
+
+            return redirect()->intended($halaman)
+                ->with('success', 'Selamat datang, ' . $user->name . '!');
         }
 
         return back()

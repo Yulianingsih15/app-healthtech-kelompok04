@@ -47,7 +47,6 @@
             padding: 5px;
         }
 
-        /* LOGO SVG */
         .logo-rs {
             width: 58px;
             height: 58px;
@@ -233,12 +232,19 @@
 
             .topbar {
                 padding: 14px;
+                flex-wrap: wrap;
+                gap: 12px;
             }
         }
     </style>
 </head>
 
 <body>
+
+    @php
+        $user = auth()->user();
+        $role = $user->role;
+    @endphp
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -252,15 +258,12 @@
                  role="img"
                  aria-label="Logo RS Harapan Medika">
 
-                <!-- Latar logo -->
                 <rect x="2" y="2" width="96" height="96"
                       rx="18" fill="#ffffff"/>
 
-                <!-- Gedung rumah sakit -->
                 <path d="M20 86 V36 L50 15 L80 36 V86 Z"
                       fill="#087cae"/>
 
-                <!-- Atap -->
                 <path d="M13 38 L50 10 L87 38"
                       fill="none"
                       stroke="#16b89a"
@@ -268,18 +271,15 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"/>
 
-                <!-- Tanda medis -->
                 <rect x="43" y="32" width="14" height="30"
                       rx="3" fill="#ffffff"/>
 
                 <rect x="35" y="40" width="30" height="14"
                       rx="3" fill="#ffffff"/>
 
-                <!-- Pintu -->
                 <rect x="42" y="66" width="16" height="20"
                       rx="3" fill="#16b89a"/>
 
-                <!-- Jendela -->
                 <rect x="25" y="53" width="10" height="10"
                       rx="2" fill="#bcecf0"/>
 
@@ -298,38 +298,57 @@
         <!-- MENU UTAMA -->
         <div class="menu-label">Menu Utama</div>
 
-        <a href="{{ url('/dashboard') }}">
-            <i class="bi bi-grid-fill"></i>
-            Dashboard
-        </a>
+        {{-- DASHBOARD KHUSUS ADMIN --}}
+        @if($role === 'admin')
 
-        <a href="{{ route('pasien.index') }}">
-            <i class="bi bi-people-fill"></i>
-            Data Pasien
-        </a>
+            <a href="{{ route('dashboard') }}">
+                <i class="bi bi-grid-fill"></i>
+                Dashboard
+            </a>
 
-        <a href="{{ route('dokter.index') }}">
-            <i class="bi bi-person-badge-fill"></i>
-            Data Dokter
-        </a>
+        @endif
 
-        <a href="{{ route('konsultasi.index') }}">
-            <i class="bi bi-calendar2-check-fill"></i>
-            Konsultasi
-        </a>
+        {{-- DATA PASIEN DAN DOKTER: ADMIN & USER 1 --}}
+        @if(in_array($role, ['admin', 'user1']))
 
-        <a href="{{ route('resep-obat.index') }}">
-            <i class="bi bi-capsule"></i>
-            Resep Obat
-        </a>
+            <a href="{{ route('pasien.index') }}">
+                <i class="bi bi-people-fill"></i>
+                Data Pasien
+            </a>
 
-        <!-- MENU LAINNYA -->
-        <div class="menu-label">Lainnya</div>
+            <a href="{{ route('dokter.index') }}">
+                <i class="bi bi-person-badge-fill"></i>
+                Data Dokter
+            </a>
 
-        <a href="{{ url('/') }}">
-            <i class="bi bi-house-fill"></i>
-            Halaman Utama
-        </a>
+        @endif
+
+        {{-- KONSULTASI DAN RESEP OBAT: ADMIN & USER 2 --}}
+        @if(in_array($role, ['admin', 'user2']))
+
+            <a href="{{ route('konsultasi.index') }}">
+                <i class="bi bi-calendar2-check-fill"></i>
+                Konsultasi
+            </a>
+
+            <a href="{{ route('resep-obat.index') }}">
+                <i class="bi bi-capsule"></i>
+                Resep Obat
+            </a>
+
+        @endif
+
+        <!-- MENU LAINNYA: ADMIN -->
+        @if($role === 'admin')
+
+            <div class="menu-label">Lainnya</div>
+
+            <a href="{{ url('/') }}">
+                <i class="bi bi-house-fill"></i>
+                Halaman Utama
+            </a>
+
+        @endif
 
     </aside>
 
@@ -342,20 +361,34 @@
             <h5>@yield('page-title', 'Sistem Informasi Kesehatan')</h5>
 
             <div class="d-flex align-items-center gap-3">
+
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-person-circle fs-4 text-primary"></i>
+
                     <div class="lh-sm">
-                        <span class="fw-semibold d-block">{{ auth()->user()->name }}</span>
-                        <small class="text-muted text-uppercase">{{ auth()->user()->role }}</small>
+                        <span class="fw-semibold d-block">
+                            {{ $user->name }}
+                        </span>
+
+                        <small class="text-muted text-uppercase">
+                            {{ $role }}
+                        </small>
                     </div>
                 </div>
 
-                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                <form action="{{ route('logout') }}"
+                      method="POST"
+                      class="m-0">
+
                     @csrf
+
                     <button type="submit" class="btn btn-outline-danger btn-sm">
-                        <i class="bi bi-box-arrow-right"></i> Logout
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
                     </button>
+
                 </form>
+
             </div>
 
         </div>
